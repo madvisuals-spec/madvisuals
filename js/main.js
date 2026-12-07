@@ -1,84 +1,52 @@
 (() => {
-  const grid = document.getElementById("project-grid");
-  const filters = document.getElementById("filters");
-  const dialog = document.getElementById("lightbox");
-  const lightboxContent = document.getElementById("lightbox-content");
+  const toggle = document.getElementById('menuToggle');
+  const close = document.getElementById('menuClose');
+  const menu = document.getElementById('siteMenu');
+  const setMenu = (open) => {
+    if (!menu || !toggle) return;
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  };
+  toggle?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  close?.addEventListener('click', () => setMenu(false));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  const safe = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[ch]));
-
-  function render(filter = "all") {
-    const projects = (window.MAD_PROJECTS || []).filter(p => filter === "all" || p.category === filter);
-    grid.innerHTML = projects.map(p => `
-      <article class="project-card">
-        <div class="project-visual" role="button" tabindex="0"
-          data-media="${safe(p.media || p.thumbnail)}" data-title="${safe(p.title)}" aria-label="Open ${safe(p.title)}">
-          <div class="visual-placeholder">${safe(p.number)}<span>.</span></div>
-          <img src="${safe(p.thumbnail)}" alt="${safe(p.title)}" loading="lazy"
-            onerror="this.style.display='none'">
-          <div class="project-overlay">
-            <div class="project-top"><span class="project-number">MAD VISUALS / ${safe(p.number)}</span><span class="project-open">↗</span></div>
-            <div class="project-bottom"><div><div class="project-type">${safe(p.label)}</div><h3>${safe(p.title)}</h3></div><span class="project-play">${p.media ? "▶" : "↗"}</span></div>
-          </div>
-        </div>
-      </article>`).join("");
-    grid.querySelectorAll(".project-visual").forEach(card => {
-      card.addEventListener("click", () => openProject(card.dataset.media, card.dataset.title));
-      card.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(card.dataset.media, card.dataset.title); }
-      });
+  const grid = document.getElementById('projectGrid');
+  if (grid && window.MV_PROJECTS) {
+    const render = (filter = 'all') => {
+      const items = window.MV_PROJECTS.filter(p => filter === 'all' || p.category === filter);
+      grid.innerHTML = items.length ? items.map((p, i) => `
+        <a class="project-card ${p.size || ''}" href="project.html?id=${encodeURIComponent(p.id)}" style="--card-order:${i}">
+          <div class="project-image"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="project-open">VIEW PROJECT ↗</span></div>
+          <div class="project-meta"><div><span>${p.categoryLabel}</span><h3>${p.title}</h3></div><span class="project-year">${p.year}</span></div>
+        </a>`).join('') : '<p class="empty-category">More work in this category is being added. Check back soon.</p>';
+    };
+    render();
+    document.getElementById('filters')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === btn));
+      render(btn.dataset.filter);
     });
   }
 
-  function openProject(media, title) {
-    lightboxContent.innerHTML = "";
-    if (media) {
-      const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(media);
-      if (isVideo) {
-        const video = document.createElement("video");
-        video.src = media; video.controls = true; video.autoplay = true; video.playsInline = true;
-        lightboxContent.appendChild(video);
-      } else if (/youtube\.com|youtu\.be|vimeo\.com/i.test(media)) {
-        const frame = document.createElement("iframe");
-        frame.src = media; frame.title = title; frame.allow = "autoplay; fullscreen; picture-in-picture";
-        frame.allowFullscreen = true; lightboxContent.appendChild(frame);
-      } else {
-        const img = document.createElement("img"); img.src = media; img.alt = title; lightboxContent.appendChild(img);
-      }
-    } else {
-      lightboxContent.innerHTML = `<p class="empty-preview">${safe(title)} — add a video path in js/projects.js to enable playback.</p>`;
-    }
-    dialog.showModal();
+  const revealTargets = document.querySelectorAll('.section-pad, .section-heading, .service-row, .hero-content');
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); reveal.unobserve(entry.target); }
+      });
+    }, {threshold: 0.12});
+    revealTargets.forEach(el => reveal.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('in-view'));
   }
 
-  filters.addEventListener("click", e => {
-    const button = e.target.closest("[data-filter]");
-    if (!button) return;
-    filters.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === button));
-    render(button.dataset.filter);
-  });
-  dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => {
-    const video = lightboxContent.querySelector("video");
-    if (video) video.pause();
-    lightboxContent.innerHTML = "";
-  });
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
-  menuButton.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.textContent = open ? "×" : "☰";
-  });
-  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.textContent = "☰";
-  }));
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-  render();
+  const heroVideo = document.querySelector('.hero-video');
+  heroVideo?.addEventListener('error', () => heroVideo.classList.add('video-unavailable'));
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 })();
