@@ -1,63 +1,32 @@
-# MAD VISUALS — GitHub Pages Portfolio
+# MAD VISUALS — Personal Portfolio
 
-A lightweight static portfolio website built with separate HTML, CSS and JavaScript files. It keeps the MAD VISUALS black, white, grey and red palette.
+Responsive personal portfolio for MAD VISUALS. Static HTML, CSS and vanilla JavaScript; no build step is required.
 
-## Folder structure
+## Files
+- `index.html` — home, selected work, about, services and contact
+- `project.html` — individual project detail page
+- `css/style.css` — responsive styling
+- `js/main.js` — navigation, filters and interactions
+- `js/projects.js` — project content and media paths
+- `js/project-detail.js` — project-detail rendering and image lightbox
+- `assets/` — favicon, hero poster and social preview artwork
 
-- `index.html` — page structure
-- `css/style.css` — all styling and responsive layout
-- `js/main.js` — category filters, project cards, mobile navigation and media lightbox
-- `js/projects.js` — the project list and the file paths you edit
-- `assets/images/` — upload project cover images here
-- `assets/videos/` — upload short MP4 video files here
+## Update portfolio projects
+Edit `js/projects.js`. Each project has an `id`, `title`, `category`, `categoryLabel`, `year`, `role`, `description`, `cover`, and `media` array. Supported categories currently in use are `photography` and `graphic`; other categories are ready to be added after the matching media is uploaded.
 
-## Add your own work
+Use `{type:"image",src:"path/to/file.jpg",alt:"Description"}` or `{type:"video",src:"path/to/file.mp4"}` for media entries. Project links and detail pages are generated automatically.
 
-1. Open the matching category folder inside `assets/images/`.
-2. Upload your image. Use JPG, PNG or WebP. Keep filenames simple, e.g. `bike-rolling-shot.jpg`.
-3. Open `js/projects.js`.
-4. Find the project you want to update and replace its `thumbnail` value with your exact path.
-5. To open a video when a visitor clicks the project, upload an MP4 into the matching `assets/videos/` folder and put its path in `media`.
-6. Commit the files to GitHub. GitHub Pages will publish the changes.
+## Hero video
+The hero supports `assets/videos/hero-reel.mp4`. Until you upload that file, the included hero poster is displayed. Keep any hero video muted, short and compressed for loading performance.
 
-### Example
-
-If you upload:
-`assets/images/automotive/r15-night-ride.jpg`
-
-Set:
-`thumbnail: "assets/images/automotive/r15-night-ride.jpg"`
-
-If you also upload:
-`assets/videos/automotive/r15-night-ride.mp4`
-
-Set:
-`media: "assets/videos/automotive/r15-night-ride.mp4"`
-
-For an image-only project, keep `media: ""`.
-
-## Project categories
-
-1. Photography
-2. Graphic Design
-3. Car / Bike Delivery
-4. Brand Promotions
-5. Automotive
-6. Event Edits
-
-Each category has two starter cards. You can rename, duplicate or remove project objects in `js/projects.js`. Keep the category value exactly as one of:
-`photography`, `graphic-design`, `car-bike-delivery`, `brand-promotions`, `automotive`, `event-edits`.
-
-## Important video hosting note
-
-GitHub repositories are not intended for large video hosting. Keep individual videos small and compressed if you store them in the repository. For larger videos, upload to YouTube or Vimeo and use an embeddable URL in `media`, for example:
-`https://www.youtube.com/embed/VIDEO_ID`
+## Contact
+- Email: madvisuals.productions@gmail.com
+- Instagram: https://instagram.com/mad.visuals_
+- YouTube: https://youtube.com/@madvisualsofficial
 
 ## Publish with GitHub Pages
+The `.github/workflows/static.yml` workflow deploys the repository root on every push to `main`. Keep `index.html` at the repository root.
 
-1. Upload the contents of this folder to the root of your GitHub repository (not the outer ZIP folder).
-2. In the repository, open **Settings → Pages**.
-3. Select **Deploy from a branch**, choose `main` and `/ (root)`, then Save.
-4. Wait for deployment and open your Pages URL.
+Live URL: https://madvisuals-spec.github.io/madvisuals/
 
-Google Fonts are loaded online. If a visitor is offline, the site falls back to system fonts.
+Do not set a custom domain unless you own it and have correctly configured its DNS records.
