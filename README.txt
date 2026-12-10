@@ -30,3 +30,19 @@ The `.github/workflows/static.yml` workflow deploys the repository root on every
 Live URL: https://madvisuals-spec.github.io/madvisuals/
 
 Do not set a custom domain unless you own it and have correctly configured its DNS records.
+
+
+## Add Instagram Reels to project pages
+
+Instagram Reel URLs can be displayed inside an individual portfolio project page. In `js/projects.js`, add a media item to that project's `media` array:
+
+```js
+{type:"instagram", url:"https://www.instagram.com/reel/REEL_SHORTCODE/"}
+```
+
+Keep the project's cover image in `cover`; it is still used for the masonry card on the homepage. A project can contain a mix of image items and Instagram Reel items. The project detail page loads Instagram's official embed script and keeps a direct "Watch on Instagram" link as a fallback.
+
+Requirements:
+- The Reel must be public and embedding must be allowed by the Instagram account.
+- Stories and private posts are not supported as public embeds.
+- The Reel remains hosted by Instagram; the site does not download or re-host it.
