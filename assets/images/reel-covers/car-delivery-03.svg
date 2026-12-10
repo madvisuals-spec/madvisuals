@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#202020"/><stop offset=".55" stop-color="#101010"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ef382e" stop-opacity=".25"/><stop offset="1" stop-color="#ef382e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9" stop-opacity=".24"/><stop offset="1" stop-color="#555" stop-opacity=".04"/></linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <circle cx="540" cy="675" r="470" fill="none" stroke="#ef382e" stroke-opacity=".13" stroke-width="2"/><circle cx="540" cy="675" r="390" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/><circle cx="540" cy="675" r="310" fill="url(#glow)"/>
+  <text x="78" y="112" fill="#ef382e" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">MAD VISUALS®</text>
+  <text x="1000" y="112" text-anchor="end" fill="#888" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">AUTOMOTIVE</text>
+  <text x="78" y="320" fill="#f3f1ed" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-7">CAR</text>
+  <text x="78" y="425" fill="#ef382e" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-7">DELIVERY.</text>
+  <text x="82" y="478" fill="#999" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">CINEMATIC SHOOT / REEL 03</text>
+  <g transform="translate(0 20)">
+    <path d="M80 935H1000" stroke="#ef382e" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M100 970H980" stroke="#fff" stroke-opacity=".12" stroke-width="1"/>
+    <path d="M120 1000L960 1000" stroke="#fff" stroke-opacity=".08" stroke-width="1" stroke-dasharray="14 18"/>
+    <g fill="url(#car)" stroke="#e6e6e6" stroke-opacity=".62" stroke-width="4" stroke-linejoin="round">
+      <path d="M175 795L245 660Q280 610 370 580L710 580Q800 610 850 680L920 795L920 895L850 895Q840 820 770 820Q700 820 690 895L390 895Q380 820 310 820Q240 820 230 895L160 895Z"/>
+      <path d="M290 680L365 620Q390 603 438 603H640Q700 603 750 680Z" fill="#141414" fill-opacity=".84" stroke="#aaa" stroke-opacity=".38" stroke-width="3"/>
+      <path d="M490 610V675M660 610L710 680" fill="none" stroke="#ddd" stroke-opacity=".25" stroke-width="3"/>
+      <path d="M155 797H925" fill="none" stroke="#ef382e" stroke-opacity=".8" stroke-width="5"/>
+    </g>
+    <g fill="#090909" stroke="#ef382e" stroke-width="5">
+      <circle cx="305" cy="875" r="48"/><circle cx="775" cy="875" r="48"/>
+    </g>
+    <g fill="#777"><circle cx="305" cy="875" r="19"/><circle cx="775" cy="875" r="19"/></g>
+  </g>
+  <text x="78" y="1220" fill="#f3f1ed" font-family="Arial,sans-serif" font-size="23" letter-spacing="5">THE MOMENT. THE MACHINE. THE MEMORY.</text>
+  <text x="1000" y="1270" text-anchor="end" fill="#777" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">MV / 03 — 04</text>
+</svg>
