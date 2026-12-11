@@ -28,7 +28,7 @@
   const media = (project.media || []).map((m, i) => {
     if (m.type === 'video') {
       const src = escapeHtml(m.src);
-      return `<div class="detail-media"><video controls playsinline preload="metadata" poster="${escapeHtml(project.cover)}"><source src="${src}"></video></div>`;
+      return `<div class="detail-media video-player-shell"><video controls playsinline preload="metadata" poster="${escapeHtml(project.cover)}"><source src="${src}"></video><span class="media-caption">MAD VISUALS / ORIGINAL FILM</span></div>`;
     }
 
     if (m.type === 'instagram') {
