@@ -18,9 +18,13 @@
   if (grid && window.MV_PROJECTS) {
     const render = (filter = 'all') => {
       const items = window.MV_PROJECTS.filter(p => filter === 'all' || p.category === filter);
+      const count = document.getElementById('allProjectCount');
+      if (count) count.textContent = window.MV_PROJECTS.length;
+      const footerCount = document.querySelector('.work-footer span:last-child');
+      if (footerCount) footerCount.textContent = `${window.MV_PROJECTS.length} PROJECTS`;
       grid.innerHTML = items.length ? items.map((p, i) => `
-        <a class="project-card ${p.size || ''}" href="project.html?id=${encodeURIComponent(p.id)}" style="--card-order:${i}">
-          <div class="project-image"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="project-open">VIEW PROJECT ↗</span></div>
+        <a class="project-card ${p.size || ''} ${p.media?.some(m => m.type === 'video') ? 'has-video' : ''}" href="project.html?id=${encodeURIComponent(p.id)}" style="--card-order:${i}">
+          <div class="project-image"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="project-open">VIEW PROJECT ↗</span>${p.media?.some(m => m.type === 'video') ? '<span class="project-play" aria-hidden="true">▶ FILM</span>' : ''}</div>
           <div class="project-meta"><div><span>${p.categoryLabel}</span><h3>${p.title}</h3></div><span class="project-year">${p.year}</span></div>
         </a>`).join('') : '<p class="empty-category">More work in this category is being added. Check back soon.</p>';
     };
