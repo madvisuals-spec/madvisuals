@@ -1,7 +1,7 @@
 // Portfolio entries use images already present in this repository.
 // Replace generic titles and descriptions with actual project details.
 // Add videos only after uploading them to assets/videos.
-window.MV_PROJECTS = [
+const MV_EXISTING_PROJECTS = [
   {id:"photography-01",title:"Photography 01",category:"photography",categoryLabel:"Photography",year:"—",role:"Photography",description:"Selected photography work. Update this project description with the subject, brief and your creative approach.",cover:"assets/images/photography/1768920612549-01.JPEG",size:"tall",media:[{type:"image",src:"assets/images/photography/1768920612549-01.JPEG",alt:"Photography 01"}]},
   {id:"photography-02",title:"Photography 02",category:"photography",categoryLabel:"Photography",year:"—",role:"Photography",description:"Selected photography work. Update this project description with the subject, brief and your creative approach.",cover:"assets/images/photography/IMG_0721.JPG",size:"wide",media:[{type:"image",src:"assets/images/photography/IMG_0721.JPG",alt:"Photography 02"}]},
   {id:"photography-03",title:"Photography 03",category:"photography",categoryLabel:"Photography",year:"—",role:"Photography",description:"Selected photography work. Update this project description with the subject, brief and your creative approach.",cover:"assets/images/photography/IMG_4988.JPG",size:"tall",media:[{type:"image",src:"assets/images/photography/IMG_4988.JPG",alt:"Photography 03"}]},
@@ -19,3 +19,17 @@ window.MV_PROJECTS = [
   {id:"car-delivery-03",title:"Car Delivery Shoot 03",category:"automotive",categoryLabel:"Automotive",year:"—",role:"Videography & Editing",description:"A cinematic short-form film from a car delivery shoot. Watch the original Instagram Reel below.",cover:"assets/images/reel-covers/car-delivery-03.svg",size:"tall",media:[{type:"instagram",url:"https://www.instagram.com/reel/DcIWROthzc2/"}]},
   {id:"car-delivery-04",title:"Car Delivery Shoot 04",category:"automotive",categoryLabel:"Automotive",year:"—",role:"Videography & Editing",description:"A cinematic short-form film from a car delivery shoot. Watch the original Instagram Reel below.",cover:"assets/images/reel-covers/car-delivery-04.svg",size:"wide",media:[{type:"instagram",url:"https://www.instagram.com/reel/DcjTmmVA1VZ/"}]}
 ];
+window.MV_PROJECTS = MV_EXISTING_PROJECTS.concat((window.MV_VIDEO_PROJECTS || []).map(project => ({
+  ...project,
+  categoryLabel: ({
+    automotive: "Automotive",
+    "brand-promotions": "Brand Promotion",
+    delivery: "Delivery",
+    "event-edits": "Event Edits"
+  })[project.category] || project.category || "Video",
+  description: project.description || "A selected MAD VISUALS film.",
+  role: project.role || "Videography & Editing",
+  year: String(project.year || "2026"),
+  size: project.size || "wide",
+  media: [{ type: "video", src: project.video }]
+})));
