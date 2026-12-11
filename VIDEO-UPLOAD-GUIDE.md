@@ -1,9 +1,9 @@
 # MAD VISUALS — Manual Video Upload
 
-Upload videos through GitHub's web interface. No Cloudinary account is required.
+Upload videos manually through GitHub. No Cloudinary account is required.
 
 ## 1. Upload the MP4
-Choose one of these folders:
+Choose one of:
 - `assets/videos/automotive/`
 - `assets/videos/brand-promotions/`
 - `assets/videos/delivery/`
@@ -11,20 +11,17 @@ Choose one of these folders:
 
 Open the folder → **Add file → Upload files**. Use lowercase filenames with hyphens, e.g. `yamaha-r15-night-ride.mp4`.
 
-Use MP4 / H.264 video with AAC audio, preferably compressed 1080p. GitHub's browser upload limit is 25 MiB per file. The published GitHub Pages site is subject to a 1 GB size limit, and Pages has usage policies; do not upload large master files. For larger files use a separate video host instead of trying to bypass GitHub's limit.
+Recommended: MP4 / H.264 video with AAC audio, compressed 1080p. GitHub browser uploads are limited to 25 MiB per file. GitHub Pages sites are subject to a 1 GB published-site limit and usage policies. Keep files optimized; do not upload camera masters or large 4K exports. Larger videos should be hosted separately.
 
 ## 2. Upload a thumbnail
-Upload a JPG or WebP to:
+Upload JPG or WebP to:
 `assets/images/video-covers/<category>/<same-filename>.jpg`
 
-Example:
-`assets/images/video-covers/automotive/yamaha-r15-night-ride.jpg`
-
-Use a consistent 16:9 or 4:5 crop and compressed image (ideally under 500 KB).
+Example: `assets/images/video-covers/automotive/yamaha-r15-night-ride.jpg`
+Use a consistent 16:9 or 4:5 crop and compress images to under 500 KB where possible.
 
 ## 3. Register the video
 Edit `js/video-projects.js` and add an object inside `window.MV_VIDEO_PROJECTS`:
-
 ```js
 {
   id: "yamaha-r15-night-ride",
@@ -38,13 +35,12 @@ Edit `js/video-projects.js` and add an object inside `window.MV_VIDEO_PROJECTS`:
   size: "tall"
 },
 ```
+Use a unique ID and exact case-sensitive paths. Remove the final comma if the object is last.
 
-Keep each ID unique and ensure the case-sensitive paths match the uploaded filenames. Remove the final comma if this becomes the last object.
-
-Allowed categories: `automotive`, `brand-promotions`, `delivery`, `event-edits`.
-Allowed sizes: `tall`, `wide`, `normal`.
+Categories: `automotive`, `brand-promotions`, `delivery`, `event-edits`.
+Card sizes: `tall`, `wide`, `normal`.
 
 ## 4. Publish
-Commit the upload and metadata to the `main` branch. GitHub Pages will deploy automatically. The gallery will show a card under its category filter; clicking it opens a page with a native video player.
+Commit MP4, thumbnail and metadata to `main`. GitHub Pages redeploys automatically. The project card appears in its category and opens an individual page with native video controls.
 
-Your existing photography and graphic-design projects are retained.
+Your existing photography and graphic-design entries are retained.
