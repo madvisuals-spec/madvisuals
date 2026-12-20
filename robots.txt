@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madvisuals-spec.github.io/madvisuals/sitemap.xml
