@@ -1,9 +1,8 @@
-# Video folders
+# Videos
 
-Upload optimized MP4 files into the matching category folder:
-- automotive
-- brand-promotions
-- delivery
-- event-edits
+Put compressed MP4 files in the matching folder — `automotive/`, `commercial/`, `events/`, `films/`
+(older folders `brand-promotions/`, `delivery/`, `event-edits/` still work).
 
-See [VIDEO-UPLOAD-GUIDE.md](../../VIDEO-UPLOAD-GUIDE.md) for the full workflow.
+- Optional hero loop: `hero-reel.mp4` here, then set `heroVideo` in `js/projects.js`.
+- Keep files under 25 MB (GitHub browser-upload limit). For larger films use YouTube.
+- See `VIDEO-UPLOAD-GUIDE.md` in the repository root.

@@ -1,56 +1,83 @@
+/* MAD VISUALS — shared behaviour: navigation, header, scroll reveals */
 (() => {
-  const toggle = document.getElementById('menuToggle');
-  const close = document.getElementById('menuClose');
-  const menu = document.getElementById('siteMenu');
-  const setMenu = (open) => {
-    if (!menu || !toggle) return;
-    menu.classList.toggle('is-open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
+  const MV = (window.MV = window.MV || {});
+  const doc = document.documentElement;
+  const body = document.body;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 900px)');
+
+  /* ---- Mobile navigation ---- */
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('nav');
+  const label = toggle && toggle.querySelector('.menu-label');
+  let lastFocus = null;
+
+  const syncInert = () => {
+    if (!nav) return;
+    const closed = mobile.matches && !body.classList.contains('nav-open');
+    nav.inert = closed;
+    if (closed) nav.setAttribute('aria-hidden', 'true'); else nav.removeAttribute('aria-hidden');
   };
-  toggle?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-  close?.addEventListener('click', () => setMenu(false));
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  const grid = document.getElementById('projectGrid');
-  if (grid && window.MV_PROJECTS) {
-    const render = (filter = 'all') => {
-      const items = window.MV_PROJECTS.filter(p => filter === 'all' || p.category === filter);
-      const count = document.getElementById('allProjectCount');
-      if (count) count.textContent = window.MV_PROJECTS.length;
-      const footerCount = document.querySelector('.work-footer span:last-child');
-      if (footerCount) footerCount.textContent = `${window.MV_PROJECTS.length} PROJECTS`;
-      grid.innerHTML = items.length ? items.map((p, i) => `
-        <a class="project-card ${p.size || ''} ${p.media?.some(m => m.type === 'video') ? 'has-video' : ''}" href="project.html?id=${encodeURIComponent(p.id)}" style="--card-order:${i}">
-          <div class="project-image"><img src="${p.cover}" alt="${p.title}" loading="lazy"><span class="project-open">VIEW PROJECT ↗</span>${p.media?.some(m => m.type === 'video') ? '<span class="project-play" aria-hidden="true">▶ FILM</span>' : ''}</div>
-          <div class="project-meta"><div><span>${p.categoryLabel}</span><h3>${p.title}</h3></div><span class="project-year">${p.year}</span></div>
-        </a>`).join('') : '<p class="empty-category">More work in this category is being added. Check back soon.</p>';
-    };
-    render();
-    document.getElementById('filters')?.addEventListener('click', e => {
-      const btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === btn));
-      render(btn.dataset.filter);
+  const setNav = open => {
+    if (!toggle || !nav) return;
+    body.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    syncInert();
+    if (open) { lastFocus = document.activeElement; const first = nav.querySelector('a'); first && first.focus({ preventScroll: true }); }
+    else if (lastFocus) { toggle.focus({ preventScroll: true }); lastFocus = null; }
+  };
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => setNav(!body.classList.contains('nav-open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown', e => {
+      if (!body.classList.contains('nav-open')) return;
+      if (e.key === 'Escape') setNav(false);
+      if (e.key === 'Tab') { // keep focus inside the open overlay
+        const f = [toggle, ...nav.querySelectorAll('a[href]')];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
     });
+    const onBp = () => { if (!mobile.matches) body.classList.remove('nav-open'), toggle.setAttribute('aria-expanded', 'false'); syncInert(); };
+    mobile.addEventListener ? mobile.addEventListener('change', onBp) : mobile.addListener(onBp);
+    syncInert();
   }
 
-  const revealTargets = document.querySelectorAll('.section-pad, .section-heading, .service-row, .hero-content');
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('in-view'); reveal.unobserve(entry.target); }
-      });
-    }, {threshold: 0.12});
-    revealTargets.forEach(el => reveal.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('in-view'));
+  /* ---- Header: solid after scroll, hides on scroll-down, returns on scroll-up ---- */
+  const header = document.querySelector('.site-header');
+  if (header) {
+    let lastY = window.scrollY, ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-solid', y > 24);
+      if (!body.classList.contains('nav-open')) {
+        const goingDown = y > lastY + 6, goingUp = y < lastY - 6;
+        if (goingDown && y > 360) header.classList.add('is-hidden');
+        else if (goingUp || y < 120) header.classList.remove('is-hidden');
+      }
+      lastY = y; ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+    update();
   }
 
-  const heroVideo = document.querySelector('.hero-video');
-  heroVideo?.addEventListener('error', () => heroVideo.classList.add('video-unavailable'));
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  /* ---- Scroll reveals ---- */
+  const SEL = '.rv, .rv-img, .rv-lines';
+  let io = null;
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  }
+  MV.observe = (root = document) => {
+    const els = root.querySelectorAll(SEL);
+    els.forEach(el => { if (io) io.observe(el); else el.classList.add('in'); });
+  };
+  MV.observe();
+
+  /* ---- Footer year ---- */
+  document.querySelectorAll('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
 })();
